@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: coffee_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - sqlite_data:/app
+    environment:
+      - DJANGO_SECRET_KEY=django-insecure-key-for-dev-only
+      - TG_BOT_TOKEN=${TG_BOT_TOKEN}
+      - TG_CHAT_ID=${TG_CHAT_ID}
+    command: python manage.py runserver 0.0.0.0:8000
+    restart: unless-stopped
+
+  telegram_bot:
+    build:
+      context: ./telegram_bot
+      dockerfile: Dockerfile
+    container_name: coffee_bot
+    depends_on:
+      - backend
+    volumes:
+      - ./telegram_bot:/app
+    environment:
+      - TG_BOT_TOKEN=${TG_BOT_TOKEN}
+      - TG_CHAT_ID=${TG_CHAT_ID}
+      - BACKEND_URL=http://backend:8000/api/orders/
+    command: python bot.py
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+*.sqlite3
+*.sqlite3-journal
+*.db
+.env
+venv/
+env/
+.venv/
+.env.local
+.env.*.local
+
+# Django
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3
+staticfiles/
+media/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Telegram bot session
+*.session
+telegram_notifications/
+orders_to_send.txt
+
+# Docker
+*.pid
+docker-compose.override.yml
